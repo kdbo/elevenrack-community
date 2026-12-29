@@ -22,7 +22,7 @@ The direct 2.0.2 to 2.0.1 path has been tested in simulation. Physical downgrade
 
 ## Packages
 
-- **macOS Universal** includes Intel and Apple Silicon. The app is ad hoc signed and not notarized.
+- **macOS Universal** includes Intel and Apple Silicon. The current release is signed with Developer ID and notarized by Apple.
 - **Windows 10/11 x64** requires the Avid Eleven Rack driver 1.1.12 for firmware updates. Use a physical computer. USB mode changes have caused crashes in VirtualBox. The executables are unsigned.
 - **Linux x86-64** requires glibc 2.36 or later and ALSA MIDI for the loader. For firmware updates, install the included 50-elevenrack.rules in /etc/udev/rules.d/, reload the udev rules and reconnect the device before starting.
 

@@ -8,9 +8,9 @@ Independent tools and documentation for the Avid Eleven Rack running custom firm
 
 | Goal | Application | Instructions |
 | --- | --- | --- |
-| Add User IR and the MIDI CC Reference fix | 2.0.2 b190 Updater | [Install custom firmware](docs/install-2.0.2.md) |
-| Return from 2.0.2 to original firmware | 2.0.1 Restore | [Downgrade and backup guide](docs/restore-2.0.1.md) |
-| Manage eight slots without flashing firmware | User IR Loader | [Use the loader](tools/user-ir-loader/README.md) |
+| Add User IR and the MIDI CC Reference fix | [2.0.2 b190 Updater](https://github.com/kdbo/elevenrack-community/releases/tag/firmware-v2.0.2-b190) | [Install custom firmware](docs/install-2.0.2.md) |
+| Return from 2.0.2 to original firmware | [2.0.1 Restore](https://github.com/kdbo/elevenrack-community/releases/tag/restore-v2.0.1-r2) | [Downgrade and backup guide](docs/restore-2.0.1.md) |
+| Manage eight slots without flashing firmware | [User IR Loader](https://github.com/kdbo/elevenrack-community/releases/tag/user-ir-loader-v0.1.0) | [Use the loader](tools/user-ir-loader/README.md) |
 
 **You can install 2.0.1 directly over a running 2.0.2.** Save your rigs and export each IR slot before starting. Stock firmware has no custom UUID or User IR support. Installing 2.0.2 again from stock assigns a new UUID.
 
@@ -31,5 +31,7 @@ The standalone loader needs custom firmware **2.0.2 b150 or later**. Stock 2.0.1
 Start with the [device UUID](docs/user-ir-editor-integration.md#device-uuid) and [Rig MIDI messages](docs/user-ir-editor-integration.md#rig-midi-sysex). The guide includes slot discovery, WAV conversion, transfer and readback, plus a test vector. The [Python client](docs/user-ir-examples/user_ir_sysex.py) and [Rust loader](tools/user-ir-loader/src) demonstrate the protocol.
 
 ## Release files
+
+The macOS downloads linked above are signed with Developer ID and notarized by Apple. For stock recovery, choose **2.0.1 Restore r2**.
 
 Check the archive against the SHA256SUMS file for that release. GitHub's automatic source archives contain the loader and documentation. Choose a platform archive to run the application.
