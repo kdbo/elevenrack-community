@@ -4,6 +4,18 @@ Independent tools and documentation for the Avid Eleven Rack running custom firm
 
 [Download releases](https://github.com/kdbo/elevenrack-community/releases) · [Standalone User IR Loader](tools/user-ir-loader/README.md) · [MIDI CC Reference fix](docs/midi-cc-reference.md) · [Editor integration](docs/user-ir-editor-integration.md)
 
+## Choose the application
+
+| Goal | Application | Instructions |
+| --- | --- | --- |
+| Add User IR and the MIDI CC Reference fix | 2.0.2 b190 Updater | [Install custom firmware](docs/install-2.0.2.md) |
+| Return from 2.0.2 to original firmware | 2.0.1 Restore | [Downgrade and backup guide](docs/restore-2.0.1.md) |
+| Manage eight slots without flashing firmware | User IR Loader | [Use the loader](tools/user-ir-loader/README.md) |
+
+**You can install 2.0.1 directly over a running 2.0.2.** Save your rigs and export each IR slot before starting. Stock firmware has no custom UUID or User IR support. Installing 2.0.2 again from stock assigns a new UUID.
+
+Each firmware updater contains only its target version. Choose the correct archive for your operating system under [Releases](https://github.com/kdbo/elevenrack-community/releases).
+
 ## Load your first cabinet IR
 
 The standalone loader needs custom firmware **2.0.2 b150 or later**. Stock 2.0.1 has no User IR slots. Installing the loader alone leaves the firmware unchanged.

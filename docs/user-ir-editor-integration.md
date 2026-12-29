@@ -67,7 +67,7 @@ the unit.
 For editors the UUID is a stable key:
 
 - **Recognize the unit.** It is the same over USB ports, reboots and
-  firmware updates.
+  custom firmware updates that retain the UUID. Downgrading to stock 2.0.1 removes access to the UUID. A subsequent 2.0.2 install from stock assigns a new UUID. Ask the user before associating old backups with it.
 - **Key your local data by it.** Use it for the IR library cache, the slot
   list and the backups that belong to this unit.
 
