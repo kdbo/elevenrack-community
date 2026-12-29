@@ -1,0 +1,27 @@
+[package]
+name = "user-ir-loader"
+version = "0.1.0"
+edition = "2021"
+description = "Fill and manage the eight User IR slots of an Eleven Rack (firmware b150+) over Rig MIDI"
+license = "MIT"
+
+[[bin]]
+name = "user-ir-loader"
+path = "src/main.rs"
+
+[dependencies]
+midir = "0.10"
+hound = "3.5"
+sha2 = "0.10"
+rfd = "0.15"
+
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+eframe = { version = "0.29", default-features = false, features = ["default_fonts", "glow"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+eframe = { version = "0.29", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
