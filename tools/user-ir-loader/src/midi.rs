@@ -11,8 +11,7 @@ pub struct RigPort {
     pub name: String,
 }
 
-/// The Rig port's index: macOS names it "Eleven Rack (R11 MIDI) Rig", Windows
-/// just "Eleven Rack" (next to "External", the MIDI DIN port).
+/// Name hints for automatic discovery. Actual port labels vary by setup.
 fn rig_index(names: &[String]) -> Option<usize> {
     let lower: Vec<String> = names.iter().map(|n| n.to_lowercase()).collect();
     lower.iter().position(|n| n.contains("eleven") && n.contains("rig"))

@@ -189,26 +189,24 @@ class Slots:
         return results[0]
 
 
-def rig_port(names):
-    """Index of the Rig port: macOS "Eleven Rack (R11 MIDI) Rig", Windows just
-    "Eleven Rack" (next to "External", the MIDI DIN port)."""
-    lower = [n.lower() for n in names]
-    for wanted in (lambda n: 'eleven' in n and 'rig' in n,
-                   lambda n: 'eleven' in n and 'external' not in n):
-        for i, n in enumerate(lower):
-            if wanted(n):
-                return i
-    raise SysexError(f'No Eleven Rack Rig MIDI port among: {", ".join(names)}')
+def choose_port(names, direction):
+    if not names:
+        raise SysexError(f'No MIDI {direction} ports found')
+    for i, name in enumerate(names):
+        print(f'{direction} [{i}] {name}')
+    answer = input(f'Choose the Rack control {direction} index (blank cancels): ').strip()
+    if not answer.isdecimal() or int(answer) >= len(names):
+        raise SysexError('No valid MIDI port selected')
+    return int(answer)
 
 
 def rtmidi_ports():
-    """send/receive on the Eleven Rack's Rig MIDI port (python-rtmidi)."""
+    """Choose input and output independently. Names vary by MIDI setup."""
     import rtmidi
     out, inp = rtmidi.MidiOut(), rtmidi.MidiIn()
     inp.ignore_types(sysex=False)
-    pick = lambda port: rig_port(port.get_ports())
-    out.open_port(pick(out))
-    inp.open_port(pick(inp))
+    inp.open_port(choose_port(inp.get_ports(), 'input'))
+    out.open_port(choose_port(out.get_ports(), 'output'))
 
     def receive(timeout):
         deadline = time.monotonic() + max(0.0, timeout)
@@ -225,8 +223,14 @@ if __name__ == '__main__':
     send, receive = rtmidi_ports()
     slots = Slots(send, receive, on_event=lambda name, fields: print('event', name, fields))
     command = sys.argv[1]
+    info = slots.info()
+    print(info)
+    if info['protocol'] != 1 or info['build'] < 150:
+        raise SysexError('Unsupported protocol or firmware')
+    if command in ('store', 'erase') and not info['ready']:
+        raise SysexError('Slots are not ready')
     if command == 'info':
-        print(slots.info())
+        sys.exit(0)
     elif command == 'list':
         for slot, (name, generation) in slots.list().items():
             print(f'Slot {slot}: {name} (generation {generation})')

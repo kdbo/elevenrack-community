@@ -13,8 +13,7 @@ and works independently of a rig editor.
 - **Save…** reads a slot back into a `.bin` record.
 - **Remove** erases a slot. When it plays, the device moves to another slot.
 
-Close the Eleven Rack Editor and Pro Tools first: the Windows driver can require exclusive MIDI access. The app picks the port with "Eleven" and "Rig"
-in its name (macOS), else the one with "Eleven" (Windows: "Eleven Rack").
+Close other applications that might hold the MIDI ports. [Identify the internal control ports on your system](../../docs/user-ir-editor-integration.md#find-the-rig-midi-ports-on-your-system). The loader tries automatic selection using name hints. Confirm the device UUID and slot list before making changes. If discovery fails, check the selected pair with the Python INFO example. The current loader has no manual port selector.
 
 On Windows 11, Smart App Control can block the app because it is not
 code-signed; there is no "Run anyway" for that, unlike SmartScreen.

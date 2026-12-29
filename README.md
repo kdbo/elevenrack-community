@@ -21,7 +21,7 @@ Each firmware updater contains only its target version. Choose the correct archi
 The standalone loader needs custom firmware **2.0.2 b150 or later**. Stock 2.0.1 has no User IR slots. Installing the loader alone leaves the firmware unchanged.
 
 1. Download the **User IR Loader** for Windows 10/11 x64, Linux x86-64 or macOS Universal (Intel and Apple Silicon). Extract the archive first.
-2. Connect one Eleven Rack, close other MIDI applications and launch the loader. If no slots appear, check that the Rig MIDI port is available.
+2. Connect one Eleven Rack, close other MIDI applications and launch the loader. If no slots appear, [identify the correct MIDI ports](docs/user-ir-editor-integration.md#find-the-rig-midi-ports-on-your-system) for your setup.
 3. Choose an empty slot. Before replacing a slot, use **Save** to keep a local backup. Every rig referencing that slot will use the replacement.
 4. Choose **Upload** and select a WAV file. Wait for the slot name to appear.
 5. On the rack, select **User IR** in CAB. Use the mic selector to pick the slot. Save the rig to remember that choice.

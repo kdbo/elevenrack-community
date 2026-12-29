@@ -72,15 +72,16 @@ INFO (`60`) returns it: 16 bytes in RFC 4122 order (the usual text form,
 
 ## Rig MIDI SysEx
 
-**The port.** On macOS it is called "Eleven Rack (R11 MIDI) Rig". On Windows
-it is just "Eleven Rack"; the other port, "External", is the MIDI DIN
-connector. Prefer a port with "Eleven" and "Rig" in its name, else one with
-"Eleven" that is not "External". Linux port names are not known yet. Use any
-MIDI library that can send and receive SysEx (CoreMIDI, WinMM, ALSA, or
-wrappers such as RtMidi and midir).
+### Find the Rig MIDI ports on your system
 
-On Windows the driver can require exclusive MIDI access. Close the
-Avid editor and Pro Tools first.
+**Identify the MIDI input and output that communicate with the internal rig.** Port labels and ordering depend on the driver and local configuration. “Rig” describes the function. The word may be absent from both names.
+
+1. List the available MIDI inputs and outputs separately. With the device idle, compare the lists before and after connecting one Eleven Rack. Its external DIN interface can appear alongside the internal control interface.
+2. Let the user select a candidate pair belonging to the Rack. The input and output indices can differ. Open the input with SysEx reception enabled before sending anything.
+3. On compatible firmware, send the [read-only INFO request](#first-connection) to the selected output. Check for a matching device byte, reply type `12`, command `60`, success status and a valid protocol-1 body on the selected input. Show the reported UUID when present.
+4. If there is no valid reply, leave writes disabled. Check port availability, exclusive access by another application, SysEx filtering and the firmware version. Try another pair belonging to the Rack. Never test a connection by writing or erasing a slot.
+
+Revalidate the pair after reconnecting. The [Python example](user-ir-examples/user_ir_sysex.py) asks for both port indices. Run it with `info` to check a connection. Any MIDI library that supports SysEx can implement this exchange.
 
 ```
 F0 13 0B dd kk 79 cc <payload> F7
