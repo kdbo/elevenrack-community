@@ -8,7 +8,8 @@ On stock 2.0.1 the updater assigns a new UUID. On supported custom builds it rea
 
 To return to stock, use the separate **2.0.1 Restore** download. It accepts a running 2.0.2. Save your rigs and export each IR slot before downgrading. Stock has no custom UUID or User IR support.
 
-The b190 firmware has been used on hardware. The separate single-image packages have not been verified on every platform with a physical unit.
+The b190 firmware has been used on hardware. Physical installation testing of the separate single-image updater is pending.
+
 ## Packages
 
 - **macOS Universal** includes Intel and Apple Silicon. The app is ad hoc signed and not notarized.

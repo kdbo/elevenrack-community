@@ -14,16 +14,12 @@ Check the reply header and status before parsing the body. For protocol 1, bytes
 
 Wait for readiness before listing slots. On timeout, keep ordinary rig editing available and leave IR writes disabled. On reconnect, repeat INFO and refresh the list before accepting a write.
 
-**Hardware observations from the original protocol tests**
+## Hardware observations
 
-- **macOS:** every SysEx command and event, and the b151 behaviour when the
-  playing slot is stored or erased. The updater reads the UUID over SysEx.
-- **Windows:** the updater reads the UUID, backs up and restores the slots
-  and shows the b153 popup, all over SysEx through the Avid driver. The User
-  IR Loader lists the slots. An editor-style upload or erase from Windows
-  has not been tried yet.
-- **Linux:** not tried yet.
-- **Not yet confirmed on hardware:** the b152 panel-name refresh.
+- **Device identification.** The updater read the device UUID through the INFO command over Rig MIDI.
+- **Slot management.** Tests exercised the SysEx commands and events, including storing and erasing the active slot. The standalone loader listed the stored slots.
+- **Firmware updates.** The updater backed up and restored User IR slots. The front panel displayed the backup and restore messages.
+- **CAB display.** In the first b190 retest, switching from a stock cabinet to User IR displayed the slot name without turning the mic selector. This test covered a cabinet change. Refresh after an editor upload is a separate case.
 
 ## What the firmware does
 

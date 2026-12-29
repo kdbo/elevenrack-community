@@ -19,6 +19,7 @@ Stock 2.0.1 has no User IR selector, custom UUID or MIDI CC Reference scroll fix
 If you return to 2.0.2 from stock, the custom updater assigns a **new UUID**. Treat it as a new device in your editor. Open the loader, check all slots and upload missing .bin backups to their original numbers before recalling the corresponding rigs.
 
 The direct 2.0.2 to 2.0.1 path has been tested in simulation. Physical downgrade testing of this release is pending.
+
 ## Packages
 
 - **macOS Universal** includes Intel and Apple Silicon. The app is ad hoc signed and not notarized.

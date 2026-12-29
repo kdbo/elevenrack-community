@@ -36,5 +36,4 @@ python3 scripts/build_ir_loader.py --cross
 
 Omit `--cross` for macOS alone. Move previous packages out of `extracted` before rebuilding.
 
-Tested on hardware: macOS. Windows: lists the slots (2026-12-04); upload,
-save and remove not yet tried. Linux: built, not yet tried.
+See [hardware observations](../../docs/user-ir-editor-integration.md#hardware-observations) for the functions tested on a physical Eleven Rack.
