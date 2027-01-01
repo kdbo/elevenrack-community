@@ -8,9 +8,11 @@ Independent tools and documentation for the Avid Eleven Rack running custom firm
 
 | Goal | Application | Instructions |
 | --- | --- | --- |
-| Add User IR and the MIDI CC Reference fix | [2.0.2 b190 Updater](https://github.com/kdbo/elevenrack-community/releases/tag/firmware-v2.0.2-b190) | [Install custom firmware](docs/install-2.0.2.md) |
+| Choose Dedicated or Class Compliant USB audio, with User IR and the MIDI CC Reference fix | [2.0.2 b201 Updater](https://github.com/kdbo/elevenrack-community/releases/tag/firmware-v2.0.2-b201) | [Install custom firmware](docs/install-2.0.2.md) |
 | Return from 2.0.2 to original firmware | [2.0.1 Restore](https://github.com/kdbo/elevenrack-community/releases/tag/restore-v2.0.1-r2) | [Downgrade and backup guide](docs/restore-2.0.1.md) |
 | Manage eight slots without flashing firmware | [User IR Loader](https://github.com/kdbo/elevenrack-community/releases/tag/user-ir-loader-v0.1.0) | [Use the loader](tools/user-ir-loader/README.md) |
+
+**USB Driver Mode** defaults to Dedicated when no choice is saved. To use USB Audio Class 2, open **User Options → USB Driver Mode**, select **Class Compliant**, save with **SW1** and restart when prompted. The [previous b190 release](https://github.com/kdbo/elevenrack-community/releases/tag/firmware-v2.0.2-b190) remains available.
 
 **You can install 2.0.1 directly over a running 2.0.2.** Save your rigs and export each IR slot before starting. Stock firmware has no custom UUID or User IR support. Installing 2.0.2 again from stock assigns a new UUID.
 

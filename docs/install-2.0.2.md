@@ -1,19 +1,37 @@
-# Eleven Rack 2.0.2 b190 · User IR
+# Eleven Rack 2.0.2 b201 · Selectable USB audio
 
-This updater contains only custom firmware 2.0.2 b190. It includes eight User IR slots, a device UUID, the MIDI CC Reference scroll fix and the CAB display refresh fix. It uses the original USB audio implementation.
+This updater installs **2.0.2 b201 only**. It keeps the eight User IR slots, device UUID support, MIDI CC Reference fix and CAB display fix from b190. It adds a saved choice of USB audio mode. The original 33 amp models are unchanged.
 
-Start with a running 2.0.1 or a compatible 2.0.2 build. Back up your rigs and any existing IR slots first. Close the editor, IR Loader, DAW and other MIDI applications. Connect one unit directly over USB, use mains power and open the extracted updater. Check the detected version, choose the 2.0.2 install button and confirm. Do not disconnect or power off during the update, restart or slot restore.
+## Choose a USB mode
 
-On stock 2.0.1 the updater assigns a new UUID. On supported custom builds it reads the existing UUID and backs up the User IR slots before installation. Windows needs Rig MIDI access for custom builds with slots (b150 or later). After restart, wait for the final verification and check your slots with the standalone loader.
+**Dedicated** is the default when there is no saved selection. Keep it to continue using your existing Eleven Rack driver. **Class Compliant** provides USB Audio Class 2 playback and recording through a compatible operating system driver.
 
-To return to stock, use the separate **2.0.1 Restore** download. It accepts a running 2.0.2. Save your rigs and export each IR slot before downgrading. Stock has no custom UUID or User IR support.
+1. Open **User Options → USB Driver Mode** on the front panel.
+2. Check **Now**, then turn Scroll until **Next** shows the desired mode.
+3. Press **SW1** to save. Wait for **Restart to apply**, then restart the Rack after the update has fully completed. Reopen your audio application and select the device again.
 
-The b190 firmware has been used on hardware. Physical installation testing of the separate single-image updater is pending.
+The choice survives a restart. To switch back, repeat these steps and choose Dedicated. Changing mode does not uninstall a driver. A previously installed driver can affect which device Windows exposes.
+
+## Install
+
+Start with one running Eleven Rack on 2.0.1 or a compatible 2.0.2 build, including b190. Save your rigs and export each User IR first. Close the editor, IR Loader, DAW and other MIDI applications. Connect directly over USB with stable mains power. Extract the archive, open the updater, verify the detected device and confirm the 2.0.2 installation. Keep power and USB connected through restart, slot restoration and final verification.
+
+A normal installation from stock assigns a new UUID. On supported custom builds the updater reads the existing UUID and backs up User IR slots before installation. Ensure the Rig MIDI port is available. Verify the UUID and slots afterwards.
+
+**DFU recovery** is detected automatically. In DFU the updater cannot read the device UUID or back up its IRs. Use the same computer and USB port if possible. Check the proposed UUID and available local backup before confirming. Without a verified backup, existing IRs may be lost.
+
+To downgrade, use the separate [2.0.1 Restore](https://github.com/kdbo/elevenrack-community/releases/tag/restore-v2.0.1-r2). It accepts a running 2.0.2. Export your rigs and IRs first. Stock firmware does not support User IR or the custom UUID.
+
+## Compatibility notes
+
+- On our Windows test system, Dedicated mode worked with Avid 1.1.11. With 1.1.12 the ASIO channel list was empty even though system audio worked. ASIO4ALL can take exclusive access and interrupt system audio.
+- On Linux, check whether a custom DKMS module is loaded when testing the distribution's USB audio driver. Both drivers can appear as snd-usb-audio.
+- The b201 firmware has been tested on hardware. The packaged updater has automated checks. Installation on every platform and driver combination has not been verified.
 
 ## Packages
 
-- **macOS Universal** includes Intel and Apple Silicon. The current release is signed with Developer ID and notarized by Apple.
-- **Windows 10/11 x64** requires the Avid Eleven Rack driver 1.1.12 for firmware updates. Use a physical computer. USB mode changes have caused crashes in VirtualBox. The executables are unsigned.
+- **macOS Universal** includes Intel and Apple Silicon. The app is signed with Developer ID and notarized by Apple.
+- **Windows 10/11 x64** uses the Avid Eleven Rack driver for this firmware updater. Class Compliant audio does not provide the firmware update transport. Use a physical computer. USB mode changes have caused crashes in VirtualBox. The executables are unsigned.
 - **Linux x86-64** requires glibc 2.36 or later and ALSA MIDI for the loader. For firmware updates, install the included 50-elevenrack.rules in /etc/udev/rules.d/, reload the udev rules and reconnect the device before starting.
 
 Check SHA256SUMS before use. If the operating system blocks an executable, verify its source and your local security policy.
