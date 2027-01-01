@@ -11,6 +11,7 @@ python-rtmidi:
     python3 user_ir_sysex.py erase 3               # erases NAND: asks first
     python3 user_ir_sysex.py events                # print device events
 """
+import hashlib
 import sys
 import time
 import uuid
@@ -23,6 +24,18 @@ STATUS = {0: 'ok', 1: 'busy', 2: 'not ready', 3: 'bad request', 4: 'refused', 5:
 
 class SysexError(Exception):
     pass
+
+
+def check_record(data, slot):
+    """Verify a READ result, preserving the generation stamped by the rack."""
+    if (len(data) != RECORD_BYTES or data[:8] != b'ERIRN001'
+            or data[8] != slot or data[8704:8712] != b'ERIRNC01'):
+        raise SysexError(f'Invalid User IR record for slot {slot}')
+    for label, start, end, digest in (('header', 0, 512, 8712),
+                                      ('44.1 kHz', 512, 4608, 49),
+                                      ('48 kHz', 4608, 8704, 81)):
+        if hashlib.sha256(data[start:end]).digest() != data[digest:digest + 32]:
+            raise SysexError(f'Slot {slot}: {label} checksum mismatch')
 
 
 def pack(data):
@@ -156,6 +169,8 @@ class Slots:
 
     def read(self, slot, wait=30):
         """The slot's newest valid 9,216-byte record."""
+        if not 1 <= slot <= 8:
+            raise ValueError('Expected slot 1-8')
         deadline = time.monotonic() + wait
         while True:
             status, body = self.request(0x66, pack(bytes((slot, 0, 0))))
@@ -164,11 +179,25 @@ class Slots:
             if status != 1 or time.monotonic() > deadline:
                 raise SysexError(f'Read: {STATUS.get(status, status)}')
             time.sleep(0.2)
-        data = bytearray(unpack(body[2:]))
-        for chunk in range(1, CHUNKS):
-            body = self.expect(0x66, pack(bytes((slot, chunk >> 7, chunk & 0x7f))))
-            data += unpack(body[2:])
+        data = bytearray()
+        for chunk in range(CHUNKS):
+            if chunk:
+                body = self.expect(0x66, pack(bytes((slot, chunk >> 7, chunk & 0x7f))))
+            if len(body) < 2 or u14(body) != chunk:
+                raise SysexError(f'Read: expected chunk {chunk}')
+            part = unpack(body[2:])
+            needed = min(CHUNK, RECORD_BYTES - len(data))
+            if not needed <= len(part) <= CHUNK:
+                raise SysexError(f'Read: unexpected length for chunk {chunk}')
+            data += part[:needed]  # Ignore padding on the last reply.
+        check_record(data, slot)
         return bytes(data)
+
+    def backup(self, slot, path):
+        """A failed MIDI read must not leave an empty backup on disk."""
+        record = self.read(slot)
+        with open(path, 'xb') as output:
+            output.write(record)
 
     def erase(self, slot, wait=30):
         results = []
@@ -239,7 +268,7 @@ if __name__ == '__main__':
         if input(f'Write slot {slot}? Rigs using it will change. [y/N] ') == 'y':
             print(slots.store(slot, record))
     elif command == 'read':
-        open(sys.argv[3], 'xb').write(slots.read(int(sys.argv[2])))
+        slots.backup(int(sys.argv[2]), sys.argv[3])
     elif command == 'erase':
         if input(f'Erase slot {sys.argv[2]}? [y/N] ') == 'y':
             print(slots.erase(int(sys.argv[2])))
