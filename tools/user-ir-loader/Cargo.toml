@@ -1,6 +1,6 @@
 [package]
 name = "user-ir-loader"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Fill and manage the eight User IR slots of an Eleven Rack (firmware b150+) over Rig MIDI"
 license = "MIT"

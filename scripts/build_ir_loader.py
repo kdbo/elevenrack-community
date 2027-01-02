@@ -2,6 +2,7 @@
 (universal .app), and with --cross for Linux and Windows in Docker. The
 results go to extracted/ (ignored); the tool contains no firmware."""
 import argparse
+from windows_release import windows_command, verify_relocations
 import plistlib
 import shutil
 import subprocess
@@ -63,7 +64,7 @@ def cross():
     target_dir.mkdir(exist_ok=True)
     command = ('cargo test --release --locked --target x86_64-unknown-linux-gnu'
                ' && cargo build --release --locked --target x86_64-unknown-linux-gnu'
-               ' && cargo build --release --locked --target x86_64-pc-windows-gnu')
+               ' && ' + windows_command([]))
     subprocess.run(['docker', 'run', '--rm', '--platform', 'linux/amd64', '-v', f'{SOURCE}:/work',
                     '-v', f'{target_dir}:/target', '-v', 'elevenrack-cargo-registry:/usr/local/cargo/registry',
                     '-e', 'CARGO_TARGET_DIR=/target', image, 'sh', '-c', command], check=True)
@@ -71,10 +72,11 @@ def cross():
     linux.mkdir()
     shutil.copy(target_dir / 'x86_64-unknown-linux-gnu/release' / EXECUTABLE, linux / EXECUTABLE)
     (linux / EXECUTABLE).chmod(0o755)
+    exe = target_dir / 'x86_64-pc-windows-gnu/release' / f'{EXECUTABLE}.exe'
+    verify_relocations(exe.read_bytes())
     windows = fresh(OUTPUT / f'{TITLE} (Windows x86_64)')
     windows.mkdir()
-    shutil.copy(target_dir / 'x86_64-pc-windows-gnu/release' / f'{EXECUTABLE}.exe',
-                windows / f'{TITLE}.exe')
+    shutil.copy(exe, windows / f'{TITLE}.exe')
     print(f'Built {linux} and {windows}')
 
 
