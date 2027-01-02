@@ -9,7 +9,7 @@ Independent tools and documentation for the Avid Eleven Rack running custom firm
 | Goal | Application | Instructions |
 | --- | --- | --- |
 | Install the User IR initialization fix with selectable USB audio | [2.0.2 b203 RC1 Updater](https://github.com/kdbo/elevenrack-community/releases/tag/firmware-v2.0.2-b203-rc1) | [Install custom firmware](docs/install-2.0.2.md) |
-| Return from 2.0.2 to original firmware | [2.0.1 Restore](https://github.com/kdbo/elevenrack-community/releases/tag/restore-v2.0.1-r2) | [Downgrade and backup guide](docs/restore-2.0.1.md) |
+| Return from 2.0.2 to original firmware | [2.0.1 Restore](https://github.com/kdbo/elevenrack-community/releases/tag/restore-v2.0.1-r3) | [Downgrade and backup guide](docs/restore-2.0.1.md) |
 | Manage eight slots without flashing firmware | [User IR Loader v0.1.1](https://github.com/kdbo/elevenrack-community/releases/tag/user-ir-loader-v0.1.1) | [Use the loader](tools/user-ir-loader/README.md) |
 
 **Firmware 2.0.2 b203 RC1** is the current release candidate for Windows, macOS and Linux. It fixes a User IR initialization failure when the usual flash block is unavailable. If you already installed the macOS b203 preview, you have the same firmware.
@@ -42,6 +42,6 @@ Start with the [device UUID](docs/user-ir-editor-integration.md#device-uuid) and
 
 ## Release files
 
-The macOS downloads linked above are signed with Developer ID and notarized by Apple. For stock recovery, choose **2.0.1 Restore r2**.
+The macOS downloads linked above are signed with Developer ID and notarized by Apple. For stock recovery, choose **2.0.1 Restore r3**.
 
 Check the archive against the SHA256SUMS file for that release. GitHub's automatic source archives contain the loader and documentation. Choose a platform archive to run the application.

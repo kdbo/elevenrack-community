@@ -24,7 +24,7 @@ If a backup fails, stop and save the error message. Never force DFU mode to skip
 
 **DFU recovery** is detected automatically. In DFU the updater cannot read the device UUID or back up its IRs. Use the same computer and USB port if possible. Check the proposed UUID and available local backup before confirming. Without a verified backup, existing IRs may be lost.
 
-To downgrade, use the separate [2.0.1 Restore](https://github.com/kdbo/elevenrack-community/releases/tag/restore-v2.0.1-r2). It accepts a running 2.0.2. Export your rigs and IRs first. Stock firmware does not support User IR or the custom UUID.
+To downgrade, use the separate [2.0.1 Restore](https://github.com/kdbo/elevenrack-community/releases/tag/restore-v2.0.1-r3). It accepts a running 2.0.2. Export your rigs and IRs first. Stock firmware does not support User IR or the custom UUID.
 
 ## Compatibility notes
 
