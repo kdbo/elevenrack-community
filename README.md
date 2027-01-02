@@ -10,7 +10,7 @@ Independent tools and documentation for the Avid Eleven Rack running custom firm
 | --- | --- | --- |
 | Choose Dedicated or Class Compliant USB audio, with User IR and the MIDI CC Reference fix | [2.0.2 b201 Updater](https://github.com/kdbo/elevenrack-community/releases/tag/firmware-v2.0.2-b201) | [Install custom firmware](docs/install-2.0.2.md) |
 | Return from 2.0.2 to original firmware | [2.0.1 Restore](https://github.com/kdbo/elevenrack-community/releases/tag/restore-v2.0.1-r2) | [Downgrade and backup guide](docs/restore-2.0.1.md) |
-| Manage eight slots without flashing firmware | [User IR Loader](https://github.com/kdbo/elevenrack-community/releases/tag/user-ir-loader-v0.1.1) | [Use the loader](tools/user-ir-loader/README.md) |
+| Manage eight slots without flashing firmware | [User IR Loader v0.1.1](https://github.com/kdbo/elevenrack-community/releases/tag/user-ir-loader-v0.1.1) | [Use the loader](tools/user-ir-loader/README.md) |
 
 **USB Driver Mode** defaults to Dedicated when no choice is saved. To use USB Audio Class 2, open **User Options → USB Driver Mode**, select **Class Compliant**, save with **SW1** and restart when prompted. The [previous b190 release](https://github.com/kdbo/elevenrack-community/releases/tag/firmware-v2.0.2-b190) remains available.
 
@@ -18,11 +18,17 @@ Independent tools and documentation for the Avid Eleven Rack running custom firm
 
 Each firmware updater contains only its target version. Choose the correct archive for your operating system under [Releases](https://github.com/kdbo/elevenrack-community/releases).
 
-## Load your first cabinet IR
+## User IR Loader v0.1.1
+
+[Windows 10/11 x64](https://github.com/kdbo/elevenrack-community/releases/download/user-ir-loader-v0.1.1/ElevenRack-user-ir-loader-v0.1.1-Windows-x86_64.zip) · [macOS Universal](https://github.com/kdbo/elevenrack-community/releases/download/user-ir-loader-v0.1.1/ElevenRack-user-ir-loader-v0.1.1-macOS-Universal.zip) · [Linux x86_64](https://github.com/kdbo/elevenrack-community/releases/download/user-ir-loader-v0.1.1/ElevenRack-user-ir-loader-v0.1.1-Linux-x86_64.zip) · [SHA256SUMS](https://github.com/kdbo/elevenrack-community/releases/download/user-ir-loader-v0.1.1/SHA256SUMS)
+
+**Windows startup fix.** If v0.1.0 closed before a window appeared, extract v0.1.1 to a new folder and run the new executable. Your rigs and IR slots stay on the Rack. No firmware update is needed to replace the loader.
+
+### Load your first cabinet IR
 
 The standalone loader needs custom firmware **2.0.2 b150 or later**. Stock 2.0.1 has no User IR slots. Installing the loader alone leaves the firmware unchanged.
 
-1. Download the **User IR Loader** for Windows 10/11 x64, Linux x86-64 or macOS Universal (Intel and Apple Silicon). Extract the archive first.
+1. Download the ZIP for your platform above and extract it. The macOS app supports both Intel and Apple Silicon.
 2. Connect one Eleven Rack, close other MIDI applications and launch the loader. If no slots appear, [identify the correct MIDI ports](docs/user-ir-editor-integration.md#find-the-rig-midi-ports-on-your-system) for your setup.
 3. Choose an empty slot. Before replacing a slot, use **Save** to keep a local backup. Every rig referencing that slot will use the replacement.
 4. Choose **Upload** and select a WAV file. Wait for the slot name to appear.

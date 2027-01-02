@@ -6,7 +6,19 @@ later. It talks to the device over the Rig MIDI port with the SysEx protocol
 in [`docs/user-ir-editor-integration.md`](../../docs/user-ir-editor-integration.md),
 and works independently of a rig editor.
 
-- A table of slots 1–8 with the stored names; ▶ marks the slot that plays.
+## Download v0.1.1
+
+[Windows 10/11 x64](https://github.com/kdbo/elevenrack-community/releases/download/user-ir-loader-v0.1.1/ElevenRack-user-ir-loader-v0.1.1-Windows-x86_64.zip) · [macOS Universal](https://github.com/kdbo/elevenrack-community/releases/download/user-ir-loader-v0.1.1/ElevenRack-user-ir-loader-v0.1.1-macOS-Universal.zip) · [Linux x86_64](https://github.com/kdbo/elevenrack-community/releases/download/user-ir-loader-v0.1.1/ElevenRack-user-ir-loader-v0.1.1-Linux-x86_64.zip) · [SHA256SUMS](https://github.com/kdbo/elevenrack-community/releases/download/user-ir-loader-v0.1.1/SHA256SUMS)
+
+Extract the ZIP before starting the loader. Close the previous version and any editor or DAW using the Rig MIDI ports.
+
+- **Windows** — Run `Eleven Rack User IR Loader.exe`. This version fixes a startup problem in v0.1.0 that could prevent the window from opening. You can replace the app without flashing the Rack.
+- **macOS** — Open the signed and notarized app on Intel or Apple Silicon.
+- **Linux** — Run `./user-ir-loader` in the extracted directory. The x86_64 build targets glibc 2.36 or later and uses ALSA MIDI.
+
+## Manage slots
+
+- The table shows slots 1–8 and their stored names. ▶ marks the slot that plays.
 - **Upload…** a WAV file (converted to 1,024 taps at 44.1 and 48 kHz, faded,
   and set to 0 dB energy unless "No normalization" is checked) or a saved
   `.bin` slot record, including the updater's backups.
