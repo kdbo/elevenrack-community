@@ -1,6 +1,6 @@
-# Eleven Rack 2.0.2 b203 RC1 · Installation guide
+# Eleven Rack 2.0.2 b203 · Installation guide
 
-Download the [b203 RC1 updater](https://github.com/kdbo/elevenrack-community/releases/tag/firmware-v2.0.2-b203-rc1) for Windows, macOS or Linux. This release candidate installs only b203. If you already installed the macOS b203 preview, you can skip this update.
+Download the [b203 updater](https://github.com/kdbo/elevenrack-community/releases/tag/firmware-v2.0.2-b203-rc1) for Windows, macOS or Linux. This release installs only b203. If you already installed b203 RC1 or the macOS b203 preview, you can skip this update.
 
 The firmware locates the User IR directory when its usual flash block is unavailable. This fixes an initialization failure reported as **IR status 5, detail 11, ready 0**. It cannot repair damaged IR data. The eight slots, device UUID support, 33 original amps, selectable USB audio, MIDI CC Reference fix and CAB display fix are retained.
 
